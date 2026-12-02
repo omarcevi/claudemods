@@ -1728,6 +1728,33 @@
       }
     },
     {
+      "name": "telbox-ai",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/TelboxAI/telbox-ai-plugins.git",
+        "path": "plugins/telbox-ai",
+        "sha": "03a7d44106e2a4be6c57fc88f128e26eee08a6f9"
+      },
+      "description": "Chat with Claude Code from your phone: milestone check-ins, text or voice replies, and phone approvals for risky commands through the Telbox app.",
+      "author": {
+        "name": "TelboxAI",
+        "url": "https://github.com/TelboxAI"
+      },
+      "homepage": "https://github.com/TelboxAI/telbox-ai-plugins",
+      "category": "plugin",
+      "tags": [
+        "productivity",
+        "notifications",
+        "mobile",
+        "mcp"
+      ],
+      "metadata": {
+        "entry": "telbox-ai",
+        "upstreamName": "telbox-ai",
+        "upstreamMarketplace": "telbox"
+      }
+    },
+    {
       "name": "token-ledger",
       "source": {
         "source": "git-subdir",
