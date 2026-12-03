@@ -6088,10 +6088,10 @@
         {
           "name": "telbox-ai",
           "install": "/plugin install telbox-ai@claudemods",
-          "description": "Chat with Claude Code from your phone: milestone check-ins, text or voice replies, and phone approvals for risky commands through the Telbox app.",
+          "description": "When Claude Code needs a decision, it can send a question to the Telbox app on your phone. Tap a choice to send your answer back to the session.",
           "source": {
             "repo": "TelboxAI/telbox-ai-plugins",
-            "sha": "03a7d44106e2a4be6c57fc88f128e26eee08a6f9",
+            "sha": "498d562a46bbc894f28ddebc87c05f5b3b328cbf",
             "path": "plugins/telbox-ai"
           },
           "footprint": {
