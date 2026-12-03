@@ -6091,7 +6091,7 @@
           "description": "When Claude Code needs a decision, it can send a question to the Telbox app on your phone. Tap a choice to send your answer back to the session.",
           "source": {
             "repo": "TelboxAI/telbox-ai-plugins",
-            "sha": "498d562a46bbc894f28ddebc87c05f5b3b328cbf",
+            "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4",
             "path": "plugins/telbox-ai"
           },
           "footprint": {
@@ -6099,20 +6099,20 @@
             "hooks": [
               {
                 "event": "UserPromptSubmit",
-                "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
               },
               {
                 "event": "PreToolUse",
                 "matcher": "*",
-                "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
               },
               {
                 "event": "Stop",
-                "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
               },
               {
                 "event": "Stop",
-                "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude --rewake"
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude --rewake"
               }
             ],
             "modules": [],

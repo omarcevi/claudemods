@@ -1733,7 +1733,7 @@
         "source": "git-subdir",
         "url": "https://github.com/TelboxAI/telbox-ai-plugins.git",
         "path": "plugins/telbox-ai",
-        "sha": "498d562a46bbc894f28ddebc87c05f5b3b328cbf"
+        "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4"
       },
       "description": "When Claude Code needs a decision, it can send a question to the Telbox app on your phone. Tap a choice to send your answer back to the session.",
       "author": {

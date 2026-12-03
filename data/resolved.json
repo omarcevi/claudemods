@@ -4333,7 +4333,7 @@
   },
   "telbox-ai": {
     "repo": "TelboxAI/telbox-ai-plugins",
-    "sha": "498d562a46bbc894f28ddebc87c05f5b3b328cbf",
+    "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4",
     "upstreamMarketplace": "telbox",
     "plugins": [
       {
@@ -4343,27 +4343,27 @@
           "source": "git-subdir",
           "url": "https://github.com/TelboxAI/telbox-ai-plugins.git",
           "path": "plugins/telbox-ai",
-          "sha": "498d562a46bbc894f28ddebc87c05f5b3b328cbf"
+          "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4"
         },
         "footprint": {
           "v": 2,
           "hooks": [
             {
               "event": "UserPromptSubmit",
-              "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
             },
             {
               "event": "PreToolUse",
               "matcher": "*",
-              "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
             },
             {
               "event": "Stop",
-              "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude"
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
             },
             {
               "event": "Stop",
-              "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge hook --host claude --rewake"
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude --rewake"
             }
           ],
           "modules": [],
