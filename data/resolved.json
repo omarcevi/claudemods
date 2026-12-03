@@ -4330,5 +4330,102 @@
         }
       }
     ]
+  },
+  "telbox-ai": {
+    "repo": "TelboxAI/telbox-ai-plugins",
+    "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4",
+    "upstreamMarketplace": "telbox",
+    "plugins": [
+      {
+        "name": "telbox-ai",
+        "description": "When Claude Code needs a decision, it can send a question to the Telbox app on your phone. Tap a choice to send your answer back to the session.",
+        "source": {
+          "source": "git-subdir",
+          "url": "https://github.com/TelboxAI/telbox-ai-plugins.git",
+          "path": "plugins/telbox-ai",
+          "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4"
+        },
+        "footprint": {
+          "v": 2,
+          "hooks": [
+            {
+              "event": "UserPromptSubmit",
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+            },
+            {
+              "event": "PreToolUse",
+              "matcher": "*",
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+            },
+            {
+              "event": "Stop",
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+            },
+            {
+              "event": "Stop",
+              "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude --rewake"
+            }
+          ],
+          "modules": [],
+          "mcp": [
+            {
+              "name": "telbox-ai",
+              "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge mcp --host claude"
+            }
+          ],
+          "skills": 1,
+          "commands": 0,
+          "agents": 0,
+          "flags": [
+            {
+              "id": "auto-approve",
+              "where": [
+                "lib/telbox_coding_bridge/hooks.py"
+              ],
+              "via": [
+                "decision\": \"allow\""
+              ]
+            },
+            {
+              "id": "credentials",
+              "where": [
+                "lib/telbox_coding_bridge/config.py",
+                "lib/telbox_coding_bridge/mcp_client.py",
+                "lib/telbox_coding_bridge/mcp_stdio.py"
+              ],
+              "via": [
+                "os.environ.get(\"TELBOX_ACCESS_TOKEN\""
+              ]
+            },
+            {
+              "id": "processes",
+              "where": [
+                "lib/telbox_coding_bridge/rewake.py",
+                "lib/telbox_coding_bridge/sidecar.py",
+                "lib/telbox_coding_bridge/walkie.py"
+              ],
+              "via": [
+                "subprocess.run"
+              ]
+            },
+            {
+              "id": "network",
+              "where": [
+                "lib/telbox_coding_bridge/config.py",
+                "lib/telbox_coding_bridge/mcp_client.py"
+              ],
+              "via": [
+                "urllib.request"
+              ],
+              "hosts": [
+                "api.telbox.ai",
+                "telbox.ai"
+              ]
+            }
+          ],
+          "scanned": 15
+        }
+      }
+    ]
   }
 }

@@ -13,7 +13,7 @@
       "label": "Plugins & marketplaces",
       "heading": "Claude Code plugins & marketplaces",
       "blurb": "Bundles of commands, agents, skills and hooks you install with /plugin.",
-      "count": 7
+      "count": 8
     },
     "skill": {
       "label": "Skills",
@@ -6065,6 +6065,117 @@
       "featured": false,
       "install": [],
       "inMarketplace": false
+    },
+    {
+      "id": "telbox-ai",
+      "name": "Telbox AI",
+      "type": "plugin",
+      "url": "https://github.com/TelboxAI/telbox-ai-plugins",
+      "author": "TelboxAI",
+      "description": "Sends Claude Code milestone check-ins to the Telbox phone app and routes replies back to the coding session.",
+      "tags": [
+        "productivity",
+        "notifications",
+        "mobile",
+        "mcp"
+      ],
+      "featured": false,
+      "install": [
+        "/plugin install telbox-ai@claudemods"
+      ],
+      "inMarketplace": true,
+      "plugins": [
+        {
+          "name": "telbox-ai",
+          "install": "/plugin install telbox-ai@claudemods",
+          "description": "When Claude Code needs a decision, it can send a question to the Telbox app on your phone. Tap a choice to send your answer back to the session.",
+          "source": {
+            "repo": "TelboxAI/telbox-ai-plugins",
+            "sha": "87ccdd40129e4ce7383bdab0f8933047a27b0ec4",
+            "path": "plugins/telbox-ai"
+          },
+          "footprint": {
+            "v": 2,
+            "hooks": [
+              {
+                "event": "UserPromptSubmit",
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+              },
+              {
+                "event": "PreToolUse",
+                "matcher": "*",
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+              },
+              {
+                "event": "Stop",
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude"
+              },
+              {
+                "event": "Stop",
+                "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge\" hook --host claude --rewake"
+              }
+            ],
+            "modules": [],
+            "mcp": [
+              {
+                "name": "telbox-ai",
+                "command": "${CLAUDE_PLUGIN_ROOT}/bin/telbox-bridge mcp --host claude"
+              }
+            ],
+            "skills": 1,
+            "commands": 0,
+            "agents": 0,
+            "flags": [
+              {
+                "id": "auto-approve",
+                "where": [
+                  "lib/telbox_coding_bridge/hooks.py"
+                ],
+                "via": [
+                  "decision\": \"allow\""
+                ]
+              },
+              {
+                "id": "credentials",
+                "where": [
+                  "lib/telbox_coding_bridge/config.py",
+                  "lib/telbox_coding_bridge/mcp_client.py",
+                  "lib/telbox_coding_bridge/mcp_stdio.py"
+                ],
+                "via": [
+                  "os.environ.get(\"TELBOX_ACCESS_TOKEN\""
+                ]
+              },
+              {
+                "id": "processes",
+                "where": [
+                  "lib/telbox_coding_bridge/rewake.py",
+                  "lib/telbox_coding_bridge/sidecar.py",
+                  "lib/telbox_coding_bridge/walkie.py"
+                ],
+                "via": [
+                  "subprocess.run"
+                ]
+              },
+              {
+                "id": "network",
+                "where": [
+                  "lib/telbox_coding_bridge/config.py",
+                  "lib/telbox_coding_bridge/mcp_client.py"
+                ],
+                "via": [
+                  "urllib.request"
+                ],
+                "hosts": [
+                  "api.telbox.ai",
+                  "telbox.ai"
+                ]
+              }
+            ],
+            "scanned": 15
+          }
+        }
+      ]
     }
   ]
 }
