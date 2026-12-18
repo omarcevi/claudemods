@@ -1139,6 +1139,31 @@
       }
     },
     {
+      "name": "pitstop",
+      "source": {
+        "source": "github",
+        "repo": "jackpas23/pitstop",
+        "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc"
+      },
+      "description": "Replace manual /compact with a bounded handoff and optionally switch before the next user turn.",
+      "author": {
+        "name": "jackpas23",
+        "url": "https://github.com/jackpas23"
+      },
+      "homepage": "https://github.com/jackpas23/pitstop",
+      "category": "plugin",
+      "tags": [
+        "context",
+        "compaction",
+        "workflow"
+      ],
+      "metadata": {
+        "entry": "pitstop",
+        "upstreamName": "pitstop",
+        "upstreamMarketplace": "jackpas23-pitstop"
+      }
+    },
+    {
       "name": "pixelband",
       "source": {
         "source": "github",

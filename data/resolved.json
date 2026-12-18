@@ -3720,6 +3720,85 @@
       }
     ]
   },
+  "pitstop": {
+    "repo": "jackpas23/pitstop",
+    "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc",
+    "upstreamMarketplace": "jackpas23-pitstop",
+    "plugins": [
+      {
+        "name": "pitstop",
+        "description": "Replace manual /compact with a bounded handoff and optionally switch before the next user turn.",
+        "source": {
+          "source": "github",
+          "repo": "jackpas23/pitstop",
+          "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc"
+        },
+        "footprint": {
+          "v": 2,
+          "hooks": [
+            {
+              "event": "UserPromptSubmit",
+              "command": "python3"
+            },
+            {
+              "event": "SessionStart",
+              "command": "python3"
+            },
+            {
+              "event": "Stop",
+              "command": "python3"
+            },
+            {
+              "event": "SessionEnd",
+              "command": "python3"
+            },
+            {
+              "event": "PreCompact",
+              "matcher": "manual",
+              "command": "python3"
+            }
+          ],
+          "modules": [],
+          "mcp": [],
+          "skills": 1,
+          "commands": 0,
+          "agents": 0,
+          "flags": [
+            {
+              "id": "processes",
+              "where": [
+                "assets/make_demo.py",
+                "assets/make_social_preview.py",
+                "src/pitstop/cli.py",
+                "src/pitstop/process.py",
+                "src/pitstop/terminal.py",
+                "src/pitstop/waiter.py",
+                "tools/traffic.py"
+              ],
+              "via": [
+                "subprocess.Popen",
+                "subprocess.check_output",
+                "subprocess.run"
+              ]
+            },
+            {
+              "id": "network",
+              "where": [
+                "tools/traffic.py"
+              ],
+              "via": [
+                "urllib.request"
+              ],
+              "hosts": [
+                "pypistats.org"
+              ]
+            }
+          ],
+          "scanned": 20
+        }
+      }
+    ]
+  },
   "superpowers": {
     "repo": "obra/superpowers",
     "sha": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",

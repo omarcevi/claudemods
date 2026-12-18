@@ -13,7 +13,7 @@
       "label": "Plugins & marketplaces",
       "heading": "Claude Code plugins & marketplaces",
       "blurb": "Bundles of commands, agents, skills and hooks you install with /plugin.",
-      "count": 7
+      "count": 8
     },
     "skill": {
       "label": "Skills",
@@ -4293,6 +4293,99 @@
               }
             ],
             "scanned": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "pitstop",
+      "name": "Pitstop",
+      "type": "plugin",
+      "url": "https://github.com/jackpas23/pitstop",
+      "author": "jackpas23",
+      "description": "Turns eligible /compact calls into bounded fresh-session handoffs; adds turn-boundary clears and a task queue.",
+      "tags": [
+        "context",
+        "compaction",
+        "workflow"
+      ],
+      "featured": false,
+      "install": [
+        "/plugin install pitstop@claudemods"
+      ],
+      "inMarketplace": true,
+      "plugins": [
+        {
+          "name": "pitstop",
+          "install": "/plugin install pitstop@claudemods",
+          "description": "Replace manual /compact with a bounded handoff and optionally switch before the next user turn.",
+          "source": {
+            "repo": "jackpas23/pitstop",
+            "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc",
+            "path": ""
+          },
+          "footprint": {
+            "v": 2,
+            "hooks": [
+              {
+                "event": "UserPromptSubmit",
+                "command": "python3"
+              },
+              {
+                "event": "SessionStart",
+                "command": "python3"
+              },
+              {
+                "event": "Stop",
+                "command": "python3"
+              },
+              {
+                "event": "SessionEnd",
+                "command": "python3"
+              },
+              {
+                "event": "PreCompact",
+                "matcher": "manual",
+                "command": "python3"
+              }
+            ],
+            "modules": [],
+            "mcp": [],
+            "skills": 1,
+            "commands": 0,
+            "agents": 0,
+            "flags": [
+              {
+                "id": "processes",
+                "where": [
+                  "assets/make_demo.py",
+                  "assets/make_social_preview.py",
+                  "src/pitstop/cli.py",
+                  "src/pitstop/process.py",
+                  "src/pitstop/terminal.py",
+                  "src/pitstop/waiter.py",
+                  "tools/traffic.py"
+                ],
+                "via": [
+                  "subprocess.Popen",
+                  "subprocess.check_output",
+                  "subprocess.run"
+                ]
+              },
+              {
+                "id": "network",
+                "where": [
+                  "tools/traffic.py"
+                ],
+                "via": [
+                  "urllib.request"
+                ],
+                "hosts": [
+                  "pypistats.org"
+                ]
+              }
+            ],
+            "scanned": 20
           }
         }
       ]
