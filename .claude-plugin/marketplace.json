@@ -1143,9 +1143,9 @@
       "source": {
         "source": "github",
         "repo": "jackpas23/pitstop",
-        "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc"
+        "sha": "477fb817af89e88e61841da490248f2ddc8152a2"
       },
-      "description": "Replace manual /compact with a bounded handoff and optionally switch before the next user turn.",
+      "description": "Continue after a manual /compact with a text checkpoint or Claude's summary. Automatic switches are opt-in.",
       "author": {
         "name": "jackpas23",
         "url": "https://github.com/jackpas23"

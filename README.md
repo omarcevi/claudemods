@@ -132,7 +132,7 @@ Bundles of commands, agents, skills and hooks you install with /plugin.
 | [Claude Code Plugins Plus Skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills)<br><sub>by jeremylongshore</sub> | Huge community marketplace with hundreds of plugins and skills across DevOps, data, security and more. | `/plugin marketplace add jeremylongshore/claude-code-plugins-plus-skills` |
 | [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)<br><sub>by EveryInc</sub> | Skills for a brainstorm, plan, build, review and capture-learnings development loop. | `/plugin install compound-engineering@claudemods` |
 | [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins)<br><sub>by anthropics</sub> | Role plugins for sales, finance, legal, marketing, data and more, plus partner integrations. | `/plugin marketplace add anthropics/knowledge-work-plugins` |
-| [Pitstop](https://github.com/jackpas23/pitstop)<br><sub>by jackpas23</sub> | Turns eligible /compact calls into bounded fresh-session handoffs; adds turn-boundary clears and a task queue. | `/plugin install pitstop@claudemods` |
+| [Pitstop](https://github.com/jackpas23/pitstop)<br><sub>by jackpas23</sub> | Continues after manual /compact with a text checkpoint or Claude’s summary, with opt-in automatic handoffs and a separate task queue. | `/plugin install pitstop@claudemods` |
 
 ## Skills
 

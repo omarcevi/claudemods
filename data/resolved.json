@@ -3722,16 +3722,16 @@
   },
   "pitstop": {
     "repo": "jackpas23/pitstop",
-    "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc",
+    "sha": "477fb817af89e88e61841da490248f2ddc8152a2",
     "upstreamMarketplace": "jackpas23-pitstop",
     "plugins": [
       {
         "name": "pitstop",
-        "description": "Replace manual /compact with a bounded handoff and optionally switch before the next user turn.",
+        "description": "Continue after a manual /compact with a text checkpoint or Claude's summary. Automatic switches are opt-in.",
         "source": {
           "source": "github",
           "repo": "jackpas23/pitstop",
-          "sha": "6fb4b39ea319b180104ff2c62b9837c0548f50dc"
+          "sha": "477fb817af89e88e61841da490248f2ddc8152a2"
         },
         "footprint": {
           "v": 2,
@@ -3754,6 +3754,11 @@
             },
             {
               "event": "PreCompact",
+              "matcher": "manual",
+              "command": "python3"
+            },
+            {
+              "event": "PostCompact",
               "matcher": "manual",
               "command": "python3"
             }
