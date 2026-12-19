@@ -13,7 +13,7 @@
       "label": "Plugins & marketplaces",
       "heading": "Claude Code plugins & marketplaces",
       "blurb": "Bundles of commands, agents, skills and hooks you install with /plugin.",
-      "count": 7
+      "count": 8
     },
     "skill": {
       "label": "Skills",
@@ -4293,6 +4293,91 @@
               }
             ],
             "scanned": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "pitstop",
+      "name": "Pitstop",
+      "type": "plugin",
+      "url": "https://github.com/jackpas23/pitstop",
+      "author": "jackpas23",
+      "description": "Continues after manual /compact with a text checkpoint or Claude’s summary, with opt-in automatic handoffs and a separate task queue.",
+      "tags": [
+        "context",
+        "compaction",
+        "workflow"
+      ],
+      "featured": false,
+      "install": [
+        "/plugin install pitstop@claudemods"
+      ],
+      "inMarketplace": true,
+      "plugins": [
+        {
+          "name": "pitstop",
+          "install": "/plugin install pitstop@claudemods",
+          "description": "Continue after /compact with a local checkpoint. Automatic switches are opt-in. Requires Linux or macOS, Python 3.10+ and tmux.",
+          "source": {
+            "repo": "jackpas23/pitstop",
+            "sha": "66be731ec1a2567becbf97e56061194cab53f7f2",
+            "path": ""
+          },
+          "footprint": {
+            "v": 2,
+            "hooks": [
+              {
+                "event": "UserPromptSubmit",
+                "command": "python3"
+              },
+              {
+                "event": "SessionStart",
+                "command": "python3"
+              },
+              {
+                "event": "Stop",
+                "command": "python3"
+              },
+              {
+                "event": "SessionEnd",
+                "command": "python3"
+              },
+              {
+                "event": "PreCompact",
+                "matcher": "manual",
+                "command": "python3"
+              },
+              {
+                "event": "PostCompact",
+                "matcher": "manual",
+                "command": "python3"
+              }
+            ],
+            "modules": [],
+            "mcp": [],
+            "skills": 2,
+            "commands": 0,
+            "agents": 0,
+            "flags": [
+              {
+                "id": "processes",
+                "where": [
+                  "assets/make_demo.py",
+                  "skills/pitstop-brief/scripts/brief.py",
+                  "src/pitstop/cli.py",
+                  "src/pitstop/process.py",
+                  "src/pitstop/terminal.py",
+                  "src/pitstop/waiter.py"
+                ],
+                "via": [
+                  "subprocess.Popen",
+                  "subprocess.check_output",
+                  "subprocess.run"
+                ]
+              }
+            ],
+            "scanned": 23
           }
         }
       ]

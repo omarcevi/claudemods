@@ -3720,6 +3720,77 @@
       }
     ]
   },
+  "pitstop": {
+    "repo": "jackpas23/pitstop",
+    "sha": "66be731ec1a2567becbf97e56061194cab53f7f2",
+    "upstreamMarketplace": "jackpas23-pitstop",
+    "plugins": [
+      {
+        "name": "pitstop",
+        "description": "Continue after /compact with a local checkpoint. Automatic switches are opt-in. Requires Linux or macOS, Python 3.10+ and tmux.",
+        "source": {
+          "source": "github",
+          "repo": "jackpas23/pitstop",
+          "sha": "66be731ec1a2567becbf97e56061194cab53f7f2"
+        },
+        "footprint": {
+          "v": 2,
+          "hooks": [
+            {
+              "event": "UserPromptSubmit",
+              "command": "python3"
+            },
+            {
+              "event": "SessionStart",
+              "command": "python3"
+            },
+            {
+              "event": "Stop",
+              "command": "python3"
+            },
+            {
+              "event": "SessionEnd",
+              "command": "python3"
+            },
+            {
+              "event": "PreCompact",
+              "matcher": "manual",
+              "command": "python3"
+            },
+            {
+              "event": "PostCompact",
+              "matcher": "manual",
+              "command": "python3"
+            }
+          ],
+          "modules": [],
+          "mcp": [],
+          "skills": 2,
+          "commands": 0,
+          "agents": 0,
+          "flags": [
+            {
+              "id": "processes",
+              "where": [
+                "assets/make_demo.py",
+                "skills/pitstop-brief/scripts/brief.py",
+                "src/pitstop/cli.py",
+                "src/pitstop/process.py",
+                "src/pitstop/terminal.py",
+                "src/pitstop/waiter.py"
+              ],
+              "via": [
+                "subprocess.Popen",
+                "subprocess.check_output",
+                "subprocess.run"
+              ]
+            }
+          ],
+          "scanned": 23
+        }
+      }
+    ]
+  },
   "superpowers": {
     "repo": "obra/superpowers",
     "sha": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
