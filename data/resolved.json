@@ -3722,7 +3722,7 @@
   },
   "pitstop": {
     "repo": "jackpas23/pitstop",
-    "sha": "477fb817af89e88e61841da490248f2ddc8152a2",
+    "sha": "1bd80acce64476e584c02727b13fa89b01e43561",
     "upstreamMarketplace": "jackpas23-pitstop",
     "plugins": [
       {
@@ -3731,7 +3731,7 @@
         "source": {
           "source": "github",
           "repo": "jackpas23/pitstop",
-          "sha": "477fb817af89e88e61841da490248f2ddc8152a2"
+          "sha": "1bd80acce64476e584c02727b13fa89b01e43561"
         },
         "footprint": {
           "v": 2,
@@ -3765,7 +3765,7 @@
           ],
           "modules": [],
           "mcp": [],
-          "skills": 1,
+          "skills": 2,
           "commands": 0,
           "agents": 0,
           "flags": [
@@ -3773,33 +3773,20 @@
               "id": "processes",
               "where": [
                 "assets/make_demo.py",
-                "assets/make_social_preview.py",
+                "skills/pitstop-brief/scripts/brief.py",
                 "src/pitstop/cli.py",
                 "src/pitstop/process.py",
                 "src/pitstop/terminal.py",
-                "src/pitstop/waiter.py",
-                "tools/traffic.py"
+                "src/pitstop/waiter.py"
               ],
               "via": [
                 "subprocess.Popen",
                 "subprocess.check_output",
                 "subprocess.run"
               ]
-            },
-            {
-              "id": "network",
-              "where": [
-                "tools/traffic.py"
-              ],
-              "via": [
-                "urllib.request"
-              ],
-              "hosts": [
-                "pypistats.org"
-              ]
             }
           ],
-          "scanned": 20
+          "scanned": 23
         }
       }
     ]
